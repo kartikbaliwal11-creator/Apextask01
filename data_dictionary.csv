@@ -1,0 +1,19 @@
+Column_Name,Data_Type,Description,Business_Relevance
+Order_ID,Text / identifier,Unique identifier intended for each order.,Order-level tracking; repeated values should be investigated.
+Order_Date,Date,Date on which the order was placed.,Time-based sales trends and seasonality.
+Customer_ID,Text / identifier,Identifier assigned to a customer.,Customer-level grouping and repeat-purchase analysis.
+Customer_Name,Text,Customer display name.,Customer reference; avoid treating display name as unique.
+Age,Numeric (years),Customer age in years.,Customer demographic segmentation.
+Gender,Categorical,Customer gender as recorded in the source.,Demographic summaries.
+City,Categorical,Customer/order city as recorded.,Geographic sales analysis.
+Product,Categorical,Product purchased.,Product performance analysis.
+Category,Categorical,Product category.,Category-level sales analysis.
+Quantity,Integer,Number of units purchased.,Volume and basket-size analysis.
+Unit_Price,Decimal / currency units unspecified,Price per unit.,Pricing and revenue analysis; currency not specified in source.
+Total_Sales,Decimal / currency units unspecified,Total sales value for the order line.,Revenue analysis; validated against Quantity × Unit_Price.
+Order_ID_Duplicate_Flag,Boolean (derived),True when Order_ID occurs on more than one row.,Highlights repeated order identifiers for source-system review.
+Age_Outlier_Flag,Boolean (derived),True when Age is outside the 1.5×IQR range.,Prompts review; values are retained.
+Quantity_Outlier_Flag,Boolean (derived),True when Quantity is outside the 1.5×IQR range.,Prompts review; values are retained.
+Unit_Price_Outlier_Flag,Boolean (derived),True when Unit_Price is outside the 1.5×IQR range.,Prompts review; values are retained.
+Total_Sales_Outlier_Flag,Boolean (derived),True when Total_Sales is outside the 1.5×IQR range.,Prompts review; values are retained.
+Sales_Calculation_Check,Boolean (derived),True when Total_Sales matches Quantity × Unit_Price within 0.01.,Arithmetic validation.
